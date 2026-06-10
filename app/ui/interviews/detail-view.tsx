@@ -12,7 +12,6 @@ import {
     XCircleIcon
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
-import InterviewStatus from "@/app/ui/interviews/status";
 import { Button } from "@/app/ui/button";
 import { updateInterview, InterviewState } from "@/app/lib/actions";
 import { useActionState } from "react";
@@ -27,90 +26,101 @@ export default function InterviewDetailView({
     const [state, formAction] = useActionState(updateInterviewWithId, initialState);
 
     return (
-        <div className="rounded-md bg-gray-50 p-4 md:p-6">
-            <div className="mb-6">
-                <h2 className="text-2xl font-semibold mb-4">Interview Details</h2>
-            </div>
-
-            <form action={formAction}>
+        <form action={formAction}>
+            <div className="rounded-md bg-black-50 p-4 md:p-6" aria-describedby="database-error">
                 {/* Company Name - Read Only */}
                 <div className="mb-4">
-                    <label className="mb-2 block text-sm font-medium text-gray-700">
+                    <label htmlFor="company_name" className="mb-2 block text-sm font-medium">
                         Company Name
                     </label>
                     <div className="relative">
-                        <div className="peer block w-full rounded-md border border-gray-300 bg-gray-100 py-2 pl-10 pr-3 text-sm text-gray-600">
-                            {interview.company_name}
-                        </div>
-                        <BuildingOfficeIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500" />
+                        <p
+                            id="company_name"
+                            className="peer block w-full rounded-md border border-blue-300 py-2 pl-10 text-sm placeholder:text-gray-500"
+                        >{interview.company_name}</p>
+                        <BuildingOfficeIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-blue-300" />
                     </div>
                 </div>
 
                 {/* Job Title - Read Only */}
                 <div className="mb-4">
-                    <label className="mb-2 block text-sm font-medium text-gray-700">
+                    <label htmlFor="job_title" className="mb-2 block text-sm font-medium">
                         Job Title
                     </label>
-                    <div className="relative">
-                        <div className="peer block w-full rounded-md border border-gray-300 bg-gray-100 py-2 pl-10 pr-3 text-sm text-gray-600">
-                            {interview.job_title}
+                    <div className="relative mt-2 rounded-md">
+                        <div className="relative">
+                            <p
+                                id="job_title"
+                                className="peer block w-full rounded-md border border-blue-300 py-2 pl-10 text-sm placeholder:text-gray-500"
+                            >{interview.job_title}</p>
+                            <ClipboardDocumentListIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-blue-300" />
                         </div>
-                        <ClipboardDocumentListIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500" />
                     </div>
                 </div>
 
                 {/* Job URL - Read Only */}
                 <div className="mb-4">
-                    <label className="mb-2 block text-sm font-medium text-gray-700">
+                    <label htmlFor="job_url" className="mb-2 block text-sm font-medium">
                         Job Posting URL
                     </label>
-                    <div className="relative">
-                        <div className="peer block w-full rounded-md border border-gray-300 bg-gray-100 py-2 pl-10 pr-3 text-sm">
-                            <a 
-                                href={interview.job_url} 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                className="text-blue-600 hover:text-blue-800 hover:underline"
+                    <div className="relative mt-2 rounded-md">
+                        <div className="relative">
+                            <p
+                                id="job_url"
+                                className="peer block w-full rounded-md border border-blue-300 py-2 pl-10 text-sm placeholder:text-gray-500"
                             >
-                                {interview.job_url}
-                            </a>
+                                <a 
+                                    href={interview.job_url} 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="text-blue-300 hover:text-blue-200 hover:underline"
+                                >
+                                    {interview.job_url}
+                                </a>
+                            </p>
+                            <WindowIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-blue-300" />
                         </div>
-                        <WindowIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500" />
                     </div>
                 </div>
 
                 {/* Interview Date - Read Only */}
                 <div className="mb-4">
-                    <label className="mb-2 block text-sm font-medium text-gray-700">
+                    <label htmlFor="interview_date" className="mb-2 block text-sm font-medium">
                         Interview Date
                     </label>
-                    <div className="relative">
-                        <div className="peer block w-full rounded-md border border-gray-300 bg-gray-100 py-2 pl-10 pr-3 text-sm text-gray-600">
-                            {interview.interview_date.toDateString()}
+                    <div className="relative mt-2 rounded-md">
+                        <div className="relative">
+                            <p
+                                id="interview_date"
+                                className="peer block w-full rounded-md border border-blue-300 py-2 pl-10 text-sm placeholder:text-gray-500"
+                            >{interview.interview_date.toDateString()}</p>
+                            <CalendarIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-blue-300" />
                         </div>
-                        <CalendarIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500" />
                     </div>
                 </div>
 
                 {/* Interview Time - Read Only */}
                 <div className="mb-4">
-                    <label className="mb-2 block text-sm font-medium text-gray-700">
+                    <label htmlFor="interview_time" className="mb-2 block text-sm font-medium">
                         Interview Time
                     </label>
-                    <div className="relative">
-                        <div className="peer block w-full rounded-md border border-gray-300 bg-gray-100 py-2 pl-10 pr-3 text-sm text-gray-600">
-                            {interview.interview_time.toString()}
+                    <div className="relative mt-2 rounded-md">
+                        <div className="relative">
+                            <p
+                                id="interview_time"
+                                className="peer block w-full rounded-md border border-blue-300 py-2 pl-10 text-sm placeholder:text-gray-500"
+                            >{interview.interview_time.toString()}</p>
+                            <ClockIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-blue-300" />
                         </div>
-                        <ClockIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500" />
                     </div>
                 </div>
 
                 {/* Interview Status - Editable */}
-                <fieldset className="mb-4">
-                    <legend className="mb-2 block text-sm font-medium text-gray-700">
-                        Interview Status
+                <fieldset>
+                    <legend className="mb-2 block text-sm font-medium">
+                        Set Interview Status
                     </legend>
-                    <div className="rounded-md border border-blue-300 bg-white px-[14px] py-3">
+                    <div className="rounded-md border border-blue-300 bg-black px-[14px] py-3">
                         <div className="flex gap-4">
                             <div className="flex items-center">
                                 <input
@@ -119,12 +129,12 @@ export default function InterviewDetailView({
                                     type="radio"
                                     value="upcoming"
                                     defaultChecked={interview.interview_status === "upcoming"}
-                                    className="h-4 w-4 cursor-pointer border-blue-300 bg-gray-100 text-gray-600"
+                                    className="h-4 w-4 cursor-pointer border-blue-300 bg-black-100 text-gray-600"
                                     aria-describedby="status-error"
                                 />
                                 <label
                                     htmlFor="upcoming"
-                                    className="ml-2 flex cursor-pointer items-center gap-1.5 rounded-full bg-blue-500 px-3 py-1.5 text-xs font-medium text-white"
+                                    className="ml-2 flex cursor-pointer items-center gap-1.5 rounded-full bg-blue-300 px-3 py-1.5 text-xs font-medium text-gray-800"
                                 >
                                     Upcoming <ClockIcon className="h-4 w-4" />
                                 </label>
@@ -136,12 +146,12 @@ export default function InterviewDetailView({
                                     type="radio"
                                     value="past"
                                     defaultChecked={interview.interview_status === "past"}
-                                    className="h-4 w-4 cursor-pointer border-blue-300 bg-gray-100 text-gray-600"
+                                    className="h-4 w-4 cursor-pointer border-blue-300 bg-black-100 text-gray-600"
                                     aria-describedby="status-error"
                                 />
                                 <label
                                     htmlFor="past"
-                                    className="ml-2 flex cursor-pointer items-center gap-1.5 rounded-full bg-green-500 px-3 py-1.5 text-xs font-medium text-white"
+                                    className="ml-2 flex cursor-pointer items-center gap-1.5 rounded-full bg-blue-300 px-3 py-1.5 text-xs font-medium text-gray-800"
                                 >
                                     Past <CheckCircleIcon className="h-4 w-4" />
                                 </label>
@@ -153,12 +163,12 @@ export default function InterviewDetailView({
                                     type="radio"
                                     value="cancelled"
                                     defaultChecked={interview.interview_status === "cancelled"}
-                                    className="h-4 w-4 cursor-pointer border-blue-300 bg-gray-100 text-gray-600"
+                                    className="h-4 w-4 cursor-pointer border-blue-300 bg-black-100 text-gray-600"
                                     aria-describedby="status-error"
                                 />
                                 <label
                                     htmlFor="cancelled"
-                                    className="ml-2 flex cursor-pointer items-center gap-1.5 rounded-full bg-red-500 px-3 py-1.5 text-xs font-medium text-white"
+                                    className="ml-2 flex cursor-pointer items-center gap-1.5 rounded-full bg-blue-300 px-3 py-1.5 text-xs font-medium text-gray-800"
                                 >
                                     Cancelled <XCircleIcon className="h-4 w-4" />
                                 </label>
@@ -178,19 +188,22 @@ export default function InterviewDetailView({
 
                 {/* Notes - Editable */}
                 <div className="mb-4">
-                    <label htmlFor="notes" className="mb-2 block text-sm font-medium text-gray-700">
+                    <label htmlFor="notes" className="mb-2 block text-sm font-medium">
                         Notes
                     </label>
-                    <div className="relative">
-                        <textarea
-                            id="notes"
-                            name="notes"
-                            defaultValue={interview.notes || ""}
-                            placeholder="Add notes about the interview..."
-                            className="peer block w-full rounded-md border border-blue-300 py-2 pl-10 pr-3 text-sm min-h-[120px] focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                            aria-describedby="notes-error"
-                        />
-                        <BookOpenIcon className="pointer-events-none absolute left-3 top-3 h-[18px] w-[18px] text-gray-500" />
+                    <div className="relative mt-2 rounded-md">
+                        <div className="relative">
+                            <textarea
+                                id="notes"
+                                name="notes"
+                                defaultValue={interview.notes || ""}
+                                placeholder="..."
+                                className="peer block w-full rounded-md border border-blue-300 py-2 pl-10 text-sm placeholder:text-gray-500"
+                                rows={5}
+                                aria-describedby="notes-error"
+                            />
+                            <BookOpenIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-blue-300" />
+                        </div>
                     </div>
                     <div id="notes-error" aria-live="polite" aria-atomic="true">
                         {state.errors?.notes &&
@@ -202,40 +215,29 @@ export default function InterviewDetailView({
                         }
                     </div>
                 </div>
-
-                {/* Success/Error Messages */}
-                <div id="form-message" aria-live="polite" aria-atomic="true">
-                    {state.message && !state.message.includes("Error") && (
-                        <p className="mt-2 text-sm text-green-600 font-medium">
-                            {state.message}
-                        </p>
-                    )}
-                    {state.message && state.message.includes("Error") && (
-                        <p className="mt-2 text-sm text-red-500">
-                            {state.message}
-                        </p>
-                    )}
-                </div>
-
-                {/* Action Buttons */}
-                <div className="mt-6 flex justify-between gap-4">
-                    <Link
-                        href="/dashboard/interviews"
-                        className="flex h-10 items-center rounded-lg bg-gray-100 px-4 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-400"
-                    >
-                        Back to Interviews
-                    </Link>
-                    <div className="flex gap-4">
-                        <Link
-                            href={`/dashboard/jobs/${interview.job_id}/edit`}
-                            className="flex h-10 items-center rounded-lg bg-gray-700 px-4 text-sm font-medium text-white transition-colors hover:bg-gray-800"
-                        >
-                            View Related Job
-                        </Link>
-                        <Button type="submit">Save Changes</Button>
-                    </div>
-                </div>
-            </form>
-        </div>
+            </div>
+            <div id="database-error" aria-live="polite" aria-atomic="true">
+                {state.message &&
+                    <p className="mt-2 text-sm text-red-500" key={state.message}>
+                        {state.message}
+                    </p>
+                }
+            </div>
+            <div className="mt-6 flex justify-end gap-4">
+                <Link
+                    href="/dashboard/interviews"
+                    className="flex h-10 items-center rounded-lg bg-gray-100 px-4 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-400"
+                >
+                    Back to Interviews
+                </Link>
+                <Link
+                    href={`/dashboard/jobs/${interview.job_id}/edit`}
+                    className="flex h-10 items-center rounded-lg bg-gray-700 px-4 text-sm font-medium text-white transition-colors hover:bg-gray-800"
+                >
+                    View Related Job
+                </Link>
+                <Button type="submit">Save Changes</Button>
+            </div>
+        </form>
     )
 }
