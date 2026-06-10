@@ -4,7 +4,8 @@ import {
     JobsTable,
     Contact,
     InterviewsTable,
-    InterviewJob
+    InterviewJob,
+    InterviewDetail
 } from "./definitions";
 
 const JOBS_ITEMS_PER_PAGE = 6;
@@ -188,5 +189,29 @@ export async function fetchJobsForDropdown() {
     } catch (error) {
         console.error("Database Error:", error);
         throw new Error("Failed to fetch jobs for interview dropdown.");
+    }
+};
+
+export async function fetchInterviewById(id: string) {
+    try {
+        const interview = await sql<InterviewDetail[]>`
+            SELECT
+                interviews.id,
+                interviews.interview_date,
+                interviews.interview_time,
+                interviews.interview_status,
+                interviews.notes,
+                jobs.id as job_id,
+                jobs.company_name,
+                jobs.job_title,
+                jobs.job_url
+            FROM interviews
+            JOIN jobs ON interviews.job = jobs.id
+            WHERE interviews.id = ${id}
+        `
+        return interview[0];
+    } catch (error) {
+        console.error("Database Error:", error);
+        throw new Error("Failed to fetch interview.");
     }
 };

@@ -26,6 +26,7 @@ export type Interview = {
     job: number,
     contact: number,
     interview_status: "upcoming" | "past" | "cancelled",
+    notes: string,
 };
 
 export type Agency = {
@@ -55,4 +56,16 @@ export type InterviewJob = {
     id: number,
     company_name: string,
     job_title: string,
+};
+
+export type InterviewDetail = {
+    id: number,
+    interview_date: Date,
+    interview_time: Date,
+    interview_status: "upcoming" | "past" | "cancelled",
+    notes: string,
+    job_id: number,
+    company_name: string,
+    job_title: string,
+    job_url: string,
 };
