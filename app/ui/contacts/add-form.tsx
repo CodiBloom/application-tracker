@@ -77,7 +77,6 @@ export default function Form() {
                                 name="contact_email"
                                 placeholder="..."
                                 className="peer block w-full rounded-md border border-blue-300 py-2 pl-10 text-sm placeholder:text-gray-500"
-                                rows={7}
                                 aria-describedby="contact_email-error"
                             />
                             <AtSymbolIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-blue-300" />
@@ -108,7 +107,7 @@ export default function Form() {
                 >
                     Cancel
                 </Link>
-                <Button type="submit">Add Job</Button>
+                <Button type="submit">Add Contact</Button>
             </div>
         </form>
     )

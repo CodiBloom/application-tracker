@@ -164,9 +164,9 @@ const UpdateContact = ContactFormSchema.omit({ id: true });
 
 export type ContactState = {
     errors?: {
-        contact_name?: string;
-        contact_phone?: string;
-        contact_email?: string;
+        contact_name?: string[];
+        contact_phone?: string[];
+        contact_email?: string[];
     };
     message?: string | null;
 };
@@ -249,9 +249,6 @@ export async function deleteContact (id: string, formData: FormData) {
         await sql`DELETE FROM contacts WHERE id = ${id}`;
     } catch (error) {
         console.error(error)
-        return {
-            message: "Database Error: Failed to delete contact.",
-        };
     }
     revalidatePath("/dashboard/contacts");
 };
