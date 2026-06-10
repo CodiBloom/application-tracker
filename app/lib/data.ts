@@ -192,6 +192,20 @@ export async function fetchJobsForDropdown() {
     }
 };
 
+export async function fetchContactById(id: string) {
+    try {
+        const contact = await sql<Contact[]>`
+            SELECT *
+            FROM contacts
+            WHERE id = ${id}
+        `
+        return contact[0];
+    } catch (error) {
+        console.error("Database Error:", error);
+        throw new Error("Failed to fetch contact.");
+    }
+};
+
 export async function fetchInterviewById(id: string) {
     try {
         const interview = await sql<InterviewDetail[]>`
