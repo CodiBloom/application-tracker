@@ -268,14 +268,15 @@ const InterviewFormSchema = z.object({
 });
 
 const AddInterview = InterviewFormSchema.omit({ id: true });
-// const UpdateInterview = ContactFormSchema.omit({ id: true });
+const UpdateInterview = InterviewFormSchema.omit({ id: true, interview_date: true, interview_time: true, job: true });
 
 export type InterviewState = {
     errors?: {
         interview_date?: string;
-        interview_time?: string,
+        interview_time?: string;
         job?: number;
         interview_status?: string;
+        notes?: string;
     };
     message?: string | null;
 };
@@ -326,6 +327,44 @@ export async function addInterview(prevState: InterviewState, formData: FormData
 
     revalidatePath("/dashboard/interviews");
     redirect("/dashboard/interviews");
+};
+
+export async function updateInterview(id: string, prevState: InterviewState, formData: FormData) {
+    const validatedFields = UpdateInterview.safeParse({
+        interview_status: formData.get("interview_status"),
+        notes: formData.get("notes"),
+    });
+
+    if (!validatedFields.success) {
+        return {
+            errors: validatedFields.error.flatten().fieldErrors,
+            message: "Missing Fields. Failed to Update Interview.",
+        };
+    }
+
+    const {
+        interview_status,
+        notes,
+    } = validatedFields.data;
+
+    try {
+        await sql`
+            UPDATE interviews
+            SET interview_status=${interview_status}, notes=${notes}
+            WHERE id=${id}
+        `;
+    } catch (error) {
+        console.error("Database Error:", error);
+        return {
+            message: "Database Error: Failed to Update Interview.",
+        };
+    }
+
+    revalidatePath(`/dashboard/interviews/${id}/view`);
+    revalidatePath("/dashboard/interviews");
+    return {
+        message: "Interview updated successfully!",
+    };
 };
 
 export async function deleteInterview (id: string, formData: FormData) {
